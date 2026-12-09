@@ -10,37 +10,48 @@ permalink: "/resume"
 <p style="text-align: center;">Click on a link to view the corresponding Resume PDF.</p>
 
 <style>
+/* Cards sit in a centered row; one card is centered, more wrap as needed */
 .resumes-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 30px;
 }
 
 .resume-item {
+  flex: 0 1 300px;
   text-align: center;
 }
 
+.resume-item a {
+  text-decoration: none;
+}
+
 .resume-item h2 {
+  text-align: center;
   margin-bottom: 20px;
 }
 
 .resume-item img {
-  max-width: 100%;
+  display: block;
+  width: 100%;
   height: auto;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-/* For viewports less than 1000 pixels wide, switch to two columns */
-@media (max-width: 1000px) {
-  .resumes-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.resume-item a:hover img {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
 }
 
-/* For viewports less than 500 pixels wide, switch to one column */
+/* On narrow screens, each card takes the full width */
 @media (max-width: 500px) {
-  .resumes-grid {
-    grid-template-columns: repeat(1, 1fr);
+  .resume-item {
+    flex-basis: 100%;
   }
 }
 </style>
