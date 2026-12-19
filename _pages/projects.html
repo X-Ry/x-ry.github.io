@@ -1,5 +1,6 @@
 ---
 layout: blank
+title: Projects
 permalink: /projects/
 ---
 
@@ -28,6 +29,47 @@ permalink: /projects/
     <link rel="stylesheet" type="text/css" href='/assets/extras/projects/css/prettyPhoto.css' />
     <link rel="stylesheet" type="text/css" href='/assets/extras/projects/css/projects-style.css' />
 
+    <!-- Top-right site nav, matching _sass/components/nav.sass on the main pages -->
+    <style>
+        @font-face {
+            font-family: "Calibre";
+            src: url("/assets/fonts/calibre/CalibreWeb-Light.woff") format("woff");
+            font-weight: 300;
+            font-style: normal;
+        }
+        .nav {
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 10;
+        }
+        .nav > .list {
+            list-style: none;
+            margin: 0;
+            padding: 0 13px;
+        }
+        .nav > .list > .item {
+            display: inline-block;
+        }
+        .nav > .list > .item > .link {
+            display: inline-block;
+            font-family: "Calibre", "Montserrat", Arial, sans-serif;
+            font-weight: 300;
+            font-size: 17px;
+            line-height: 1;
+            padding: 20px 10px;
+            color: #4b0082;
+            text-decoration: none;
+        }
+
+        /* Drop the finished scroll-in transform so cards don't become separate stacking
+           contexts; otherwise the next card's image covers the overhanging arrow button. */
+        .blog-item-holder.animate.show-it {
+            -webkit-transform: none;
+            transform: none;
+        }
+    </style>
+
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-97394091-2"></script>
     <script>
@@ -39,6 +81,7 @@ permalink: /projects/
 </head>
 
 <body class="home blog">
+    {% include nav.html %}
     <div class="site-wrapper">
         <div class="doc-loader"></div>
         <div class="header-holder center-relative relative content-1170">
@@ -237,6 +280,43 @@ permalink: /projects/
                     </div>
                     <p class="read-more-arrow">
                         <a href="https://x-ry.github.io/craft/">
+                            <span class="fa fa-arrow-right" aria-hidden="true"></span>
+                        </a>
+                    </p>
+                </div>
+                <div class="clear"></div>
+            </article>
+
+
+            <article class="animate relative blog-item-holder center-relative has-post-thumbnail">
+                <div class="post-thumbnail">
+                    <a href="https://x-ry.github.io/panda/">
+                        <img src="/assets/extras/projects/images/panda.png" alt="" />
+                    </a>
+                </div>
+                <div class="entry-holder">
+                    <div class="entry-info">
+                        <div class="cat-links">
+                            <ul>
+                                <li>
+                                    <a href="https://x-ry.github.io/panda/">Developer</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h2 class="entry-title">
+                        <a href="https://x-ry.github.io/panda/">Navigating News &amp; Networks - PANDA News
+                            Analysis</a>
+                    </h2>
+                    <div class="excerpt">
+                        <p>Built PANDA (Pragmatic Analysis of News through Dimensional Approaches) on a team of four:
+                            a news search app that scores articles on pragmatic dimensions such as anecdotal,
+                            data-driven, theoretical, and user-defined ones, so readers can compare how a topic is
+                            reported. Used the Google Custom Search API, OpenAI API, and special-purpose text
+                            analyses.</p>
+                    </div>
+                    <p class="read-more-arrow">
+                        <a href="https://x-ry.github.io/panda/">
                             <span class="fa fa-arrow-right" aria-hidden="true"></span>
                         </a>
                     </p>
