@@ -44,6 +44,16 @@
     --serif: "Noe Display", Georgia, "Times New Roman", serif;
     --max: 1200px;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    /* Thumbnail edge: a hairline outline plus a soft shadow, so images with white
+       backgrounds still read as distinct cards against the white page. */
+    --thumb-shadow:
+        0 0 0 1px rgba(31, 18, 56, 0.16),
+        0 3px 8px rgba(31, 18, 56, 0.12),
+        0 14px 30px -6px rgba(31, 18, 56, 0.32);
+    --thumb-shadow-hover:
+        0 0 0 1px rgba(31, 18, 56, 0.18),
+        0 6px 14px rgba(31, 18, 56, 0.14),
+        0 24px 44px -10px rgba(31, 18, 56, 0.42);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

@@ -106,7 +106,10 @@
     border-radius: 14px;
     overflow: hidden;
     background: var(--tint);
-    box-shadow: 0 24px 60px rgba(31, 18, 56, 0.12);
+    box-shadow:
+        0 0 0 1px rgba(31, 18, 56, 0.10),
+        0 4px 10px rgba(31, 18, 56, 0.06),
+        0 24px 60px -12px rgba(31, 18, 56, 0.24);
 }
 .stage-img {
     position: absolute;
@@ -190,6 +193,7 @@
         object-position: center 20%;
         border-radius: 10px;
         background: var(--tint);
+        box-shadow: var(--thumb-shadow);
         margin-bottom: 16px;
     }
     .show-title { font-size: 30px; }
