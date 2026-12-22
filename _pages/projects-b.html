@@ -1,0 +1,92 @@
+---
+layout: blank
+title: Projects B
+permalink: /projects-b/
+sitemap: false
+---
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Projects (Prototype B: Split-Screen Showcase) - Ryan Newkirk</title>
+    {% include favicon.html %}
+    <link rel="stylesheet" href="/assets/extras/projects-alt/common.css">
+    <link rel="stylesheet" href="/assets/extras/projects-alt/showcase.css">
+</head>
+
+<body class="proto-showcase">
+    {% include nav.html %}
+
+    <header class="page-head">
+        <div>
+            <h1>Projects</h1>
+            <p class="lede">Research and engineering in AI, machine learning, and software, from Northwestern and before.</p>
+        </div>
+    </header>
+
+    <main class="showcase" id="showcase">
+        <ol class="show-list" id="show-list">
+            {% for p in site.data.projects.main %}
+            <li>
+                <a class="show-item{% if forloop.first %} is-active{% endif %}" href="{{ p.url }}" data-id="{{ p.id }}">
+                    <span class="show-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                    <span class="show-text">
+                        <img class="show-inline-img" src="{{ p.image }}" alt="" loading="lazy">
+                        <span class="show-title">{{ p.title }} <span class="show-arrow" aria-hidden="true">&rarr;</span></span>
+                        <span class="show-meta">{{ p.role }} &middot; {{ p.date | slice: 0, 4 }}</span>
+                        <span class="show-summary">{{ p.summary }}</span>
+                    </span>
+                </a>
+            </li>
+            {% endfor %}
+        </ol>
+
+        <aside class="stage" aria-hidden="true">
+            <div class="stage-sticky">
+                <div class="stage-frame">
+                    {% for p in site.data.projects.main %}
+                    <img class="stage-img{% if forloop.first %} is-active{% endif %}" data-id="{{ p.id }}" src="{{ p.image }}" alt=""{% if forloop.index > 3 %} loading="lazy"{% endif %}>
+                    {% endfor %}
+                </div>
+                <div class="stage-captions">
+                    {% for p in site.data.projects.main %}
+                    <div class="stage-caption{% if forloop.first %} is-active{% endif %}" data-id="{{ p.id }}">
+                        <p>{{ p.summary }}</p>
+                        <ul class="tags">{% for t in p.tags limit: 4 %}<li>{{ t }}</li>{% endfor %}</ul>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <section class="earlier" aria-labelledby="earlier-title">
+        <div class="section-head">
+            <h2 id="earlier-title">Earlier work</h2>
+            <p>High school projects, programs, and teams</p>
+        </div>
+        <ul class="earlier-list">
+            {% for p in site.data.projects.earlier %}
+            <li>
+                <a href="{{ p.url }}">
+                    <span class="earlier-year">{{ p.date | slice: 0, 4 }}</span>
+                    <span class="earlier-title">{{ p.title }}</span>
+                    <span class="earlier-role">{{ p.role }}</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <footer class="page-foot">
+        <blockquote>
+            You can&rsquo;t wait for inspiration, you have to go after it with a club.
+            <cite>Jack London</cite>
+        </blockquote>
+        <small>Ryan Newkirk &copy; {{ site.time | date: "%Y" }}</small>
+    </footer>
+
+    <p class="proto-badge">Prototype B &middot; <a href="/projects-a/">see A</a> &middot; <a href="/projects/">current</a></p>
+
+    <script src="/assets/extras/projects-alt/showcase.js" defer></script>
+</body>

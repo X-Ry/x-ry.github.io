@@ -1,0 +1,245 @@
+# Shared project data for the prototype project pages (/projects-a/, /projects-b/).
+# The live /projects/ page does not read this file yet.
+#
+# main:    college and later projects, listed in order of importance.
+#          tier: large (featured) or medium.
+# earlier: high school and earlier work, shown smaller.
+# date:    YYYY-MM, used for the "Newest" sort. Entries marked "# approx" are best guesses.
+
+main:
+  - id: ras
+    title: Residual Activation Steering
+    full_title: "LLM Research Project: Residual Activation Steering in GPT"
+    tier: large
+    role: LLM Researcher
+    date: 2024-06
+    url: /residualactivationsteering/
+    image: /assets/extras/projects/images/ablatingnlp.png
+    summary: Co-led research steering an open-source LLM (Qwen) to stop generating on chosen topics while keeping overall performance.
+    description: Co-led a project using the open-source LLM Qwen to disable generation on select topics while maintaining high performance. Performed rigorous experimental design and analysis, using GPT-4, the MMLU benchmark, and BLEU/ROUGE scores as quantitative evaluation metrics.
+    tags: [PyTorch, Transformers, LLMs, Python]
+
+  - id: remedi
+    title: ReMedi
+    full_title: "IEEE Northwestern 2023: Medicine Management with Machine Learning"
+    tier: large
+    role: Project Manager
+    date: 2023-04
+    url: /remedi/
+    image: /assets/extras/projects/images/ieee2023.png
+    summary: Led a team of four building a medicine-management app that scans prescription bottles and answers questions with a GPT assistant.
+    description: Managed a team of four students and led development of a health and medicine management app. Used an ensemble ML model to scan prescription bottles and built a GPT-powered assistant.
+    tags: [React, Firebase, Google Vision, OpenAI API, spaCy]
+
+  - id: probing
+    title: Probing GPT for Positional Embeddings
+    full_title: "NLP Research Paper: Probing for Emergent Positional Embeddings in GPT"
+    tier: large
+    role: Researcher
+    date: 2024-03
+    url: /LING.pdf
+    image: /assets/extras/projects/images/ling-paper.png
+    summary: Co-authored a paper probing GPT-2 for emergent positional embeddings using linear probes.
+    description: Co-authored a paper on mechanistic interpretability (reverse-engineering transformer LLMs), investigating emergent positional embeddings of words in GPT-2. Performed data extraction, cleaning, and analysis, trained linear probes on natural sentence data, and created visualizations of the results.
+    tags: [PyTorch, TransformerLens, spaCy, Interpretability]
+
+  - id: cloak
+    title: CLOAK
+    full_title: "Computer Vision License Plate Privacy Project: CLOAK"
+    tier: medium
+    role: Data Privacy Project
+    date: 2023-12
+    url: /cloak/
+    image: /assets/extras/projects/images/privacy.png
+    summary: Real-time license plate obfuscation with YOLO, tuned to keep images useful while protecting drivers' privacy.
+    description: An ML program for real-time license plate obfuscation. Implemented the YOLO computer vision model, Gaussian blurring, and evaluation metrics to optimize image utility while guaranteeing drivers' privacy.
+    tags: [YOLO, OpenCV, PyTorch, PyTesseract]
+
+  - id: craft
+    title: CRAFT
+    full_title: Cross-domain Abstractive Summarization through Incremental Fine-tuning
+    tier: medium
+    role: Researcher
+    date: 2023-06
+    url: /craft/
+    image: /assets/extras/projects/images/craft-thumbnail.png
+    summary: Co-authored a paper on cross-domain abstractive summarization by incrementally fine-tuning pre-trained models.
+    description: Created and co-authored a research paper on an NLP model for cross-domain abstractive text summarization, using incremental fine-tuning on pre-trained models.
+    tags: [PyTorch, HuggingFace, SBERT, NLP]
+
+  - id: dataeng
+    title: AWS ML Ops Pipeline
+    full_title: "ML Ops: Data Pipeline Workflow Orchestration Project"
+    tier: medium
+    role: ML Ops Engineer
+    date: 2024-06
+    url: /dataeng/
+    image: /assets/extras/projects/images/dataeng300.png
+    summary: An AWS, Airflow, and PySpark pipeline that cleans a heart-disease dataset and trains and compares ML models.
+    description: Developed an ML Ops data pipeline using AWS, Apache Airflow, and PySpark for a heart disease dataset. Conducted EDA, ETL, feature engineering, and missing-value imputation, then implemented and evaluated logistic regression and SVM models with PySpark and scikit-learn. Used Boto3, CloudWatch, S3, and RDS.
+    tags: [AWS, Airflow, PySpark, scikit-learn]
+
+  - id: panda
+    title: PANDA
+    full_title: "Navigating News & Networks: PANDA News Analysis"
+    tier: medium
+    role: Developer
+    date: 2024-03
+    url: /panda/
+    image: /assets/extras/projects/images/panda.png
+    summary: A news search app that scores articles on dimensions like anecdotal vs. data-driven, so readers can compare coverage.
+    description: Built PANDA (Pragmatic Analysis of News through Dimensional Approaches) on a team of four, a news search app that scores articles on pragmatic dimensions such as anecdotal, data-driven, theoretical, and user-defined ones, so readers can compare how a topic is reported.
+    tags: [OpenAI API, Google Search API, NLP]
+
+  - id: swifternships
+    title: Swifternships
+    full_title: "WildHacks 2023: Swifternships"
+    tier: medium
+    role: Hackathon Programmer
+    date: 2023-04
+    url: https://github.com/stevenewald/Swifternships
+    image: /assets/extras/projects/images/swifternships.jpg
+    summary: A micro-internship platform connecting Northwestern students with startups and local businesses, built at WildHacks.
+    description: Built a fully functional micro-internship platform for Northwestern students, letting them apply to real micro-internships posted by startups and local businesses.
+    tags: [React, TypeScript, Firebase, Tailwind]
+
+  - id: braintumor
+    title: Brain Tumor Detection
+    full_title: "IEEE Northwestern 2022: Brain Tumor Detecting"
+    tier: medium
+    role: AI Programmer
+    date: 2022-04
+    url: /ieee2022/
+    image: /assets/extras/projects/images/ieee2022.png
+    summary: An image segmentation model that detects brain tumors, built as an assistive tool for radiologists.
+    description: Built a program that detects brain tumors with an image segmentation model in Keras, as part of a team project to create an assistive tool for radiologists.
+    tags: [Keras, Computer Vision, Python]
+
+  - id: datavis
+    title: Global Data Visualization
+    full_title: Global Data Visualization / Interactive Map Tool
+    tier: medium
+    role: Data Visualization
+    date: 2023-11
+    url: https://weff24.github.io/CS333_A3_D3
+    image: /assets/extras/projects/images/datavis.png
+    summary: An interactive D3 visualization of country data with a scatter plot, world map, and bee-swarm plots.
+    description: Co-developed an interactive visualization of data on countries around the world, with a modifiable scatter plot, global map, and bee-swarm plots. Designed iteratively with storyboarding for an intuitive UI.
+    tags: [D3.js, JavaScript, UI/UX]
+
+  - id: giftwhisperer
+    title: The Gift Whisperer
+    full_title: "WildHacks 2022: The Gift Whisperer"
+    tier: medium
+    role: Hackathon Programmer
+    date: 2022-04 # approx
+    url: https://devpost.com/software/the-gift-whisperer
+    image: /assets/extras/projects/images/giftwhisperer.jpg
+    summary: A website that recommends gift ideas from a short description of a person, using GPT-3 and web scraping.
+    description: Built a website at WildHacks that uses OpenAI GPT-3, multithreaded API calls, and web scraping to recommend gift ideas based on a short personal description.
+    tags: [GPT-3, Web Scraping, Python]
+
+earlier:
+  - id: wyapp
+    title: Mobile App Inventor Club
+    role: Club Founder
+    date: 2016-09 # approx
+    url: https://sites.google.com/s/0Bw9TSxLJG1NqRkdkZjhvZVd5YnM/p/0Bw9TSxLJG1NqLXJtOUJxZzVWTHM/edit?authuser=1
+    image: /assets/extras/projects/images/App.jpg
+    description: Started a club as a freshman for students with or without coding experience to learn to build mobile apps, using MIT App Inventor, Thunkable, Android Studio, and Swift.
+
+  - id: wyclub
+    title: Whitney Young Club Website
+    role: Website Builder
+    date: 2018-06 # approx
+    url: /wyclub/
+    image: /assets/extras/projects/images/WYClub.png
+    description: A website helping students find information, passions, and friends across more than 130 Whitney Young clubs.
+
+  - id: wyse
+    title: UIUC WYSE Summer Camps
+    role: Engineer
+    date: 2019-07
+    url: /WYSE1/
+    image: /assets/extras/projects/images/WYSE.jpg
+    description: Built a stereolithographic 3D printer, designed parts in CAD, programmed Arduinos, and soldered circuits to build radios.
+
+  - id: mechatronics
+    title: Northwestern Mechatronics
+    role: Autonomous Vehicle Builder
+    date: 2018-08
+    url: /Mechatronics/
+    image: /assets/extras/projects/images/NorthWestern.jpg
+    description: Built a first autonomous vehicle, a smart shopping cart, at a summer program in the Northwestern Mechatronics Lab.
+
+  - id: first
+    title: 6 Years of FIRST Robotics
+    role: Robotics Team Member
+    date: 2018-12
+    url: /6-Years-of-First-Robotics/
+    image: /assets/extras/projects/images/FTC.JPG
+    description: Six years of FIRST Robotics, from FIRST Lego League in 6th grade through the FIRST Robotics Competition.
+
+  - id: chihack
+    title: Chi Hack Night
+    role: Civic Coder
+    date: 2018-06 # approx
+    url: https://github.com/ChicagoAssistant
+    image: /assets/extras/projects/images/Chihack.jpg
+    description: Worked on civic tech projects at Chicago's weekly hack night, including a voice-controlled 311 request assistant.
+
+  - id: hackchicago
+    title: Hack Chicago 2018
+    role: Hackathon Coder
+    date: 2018-07
+    url: /hackchicago/
+    image: /assets/extras/projects/images/hack.jpg
+    description: An overnight high school hackathon in Chicago.
+
+  - id: midas
+    title: MIDAS Data Science Camp
+    role: Data Science Student
+    date: 2019-06
+    url: /MIDAS-Day-2/
+    image: /assets/extras/projects/images/michiganTemp.jpg
+    description: A week at the University of Michigan exploring data science through nature, art, athletics, and autonomous vehicles.
+
+  - id: math
+    title: Mathematics
+    role: Math Team
+    date: 2018-07
+    url: /YSPShirt/
+    image: /assets/extras/projects/images/ysp6.jpg
+    description: Five years of the Whitney Young Math Team and Chicago Math Circle, plus three years of the UChicago Young Scholars Program.
+
+  - id: globalreach
+    title: Global Reach
+    role: Teacher
+    date: 2017-07
+    url: /chengdu/
+    image: /assets/extras/projects/images/chengdu.jpg
+    description: Spent two weeks at Fenghua Academy's Youth Leadership Program in China, teaching English and organizing cultural exchange activities.
+
+  - id: congress
+    title: Congress of Future Science and Technology Leaders
+    role: Delegate
+    date: 2018-07
+    url: /Congress/
+    image: /assets/images/posts/congress/about-top.jpg
+    description: Heard from industry leaders, inventors, and Nobel Prize winners about discoveries in science and technology.
+
+  - id: ideas
+    title: Idea Parking Lot
+    role: Thinker
+    date: 2018-11
+    url: /idea/
+    image: /assets/extras/projects/images/idea.jpg
+    description: A running collection of ideas worth coming back to.
+
+  - id: goof
+    title: Goof Offs and Video Production
+    role: Video Maker
+    date: 2018-08
+    url: /FunTime/
+    image: /assets/extras/projects/images/goof.jpg
+    description: Videos and other fun things made outside of school.

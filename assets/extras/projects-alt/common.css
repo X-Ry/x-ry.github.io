@@ -1,0 +1,221 @@
+/* Shared base for the prototype project pages (/projects-a/, /projects-b/).
+   Uses the main site's fonts and indigo accent so these pages match the rest of the site. */
+
+@font-face {
+    font-family: "Calibre";
+    src: url("/assets/fonts/calibre/CalibreWeb-Light.woff") format("woff");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Calibre";
+    src: url("/assets/fonts/calibre/CalibreWeb-Regular.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Calibre";
+    src: url("/assets/fonts/calibre/CalibreWeb-Medium.woff") format("woff");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Noe Display";
+    src: url("/assets/fonts/noe/noe-display-bold.woff2") format("woff2"),
+         url("/assets/fonts/noe/noe-display-bold.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --ink: #1f1f1f;
+    --muted: #6b6b6b;
+    --faint: #a8a8a8;
+    --line: #e7e7e7;
+    --paper: #ffffff;
+    --tint: #f6f5f8;
+    --accent: #4b0082;
+    --accent-soft: #efe8f6;
+    --sans: "Calibre", "Helvetica Neue", Arial, sans-serif;
+    --serif: "Noe Display", Georgia, "Times New Roman", serif;
+    --max: 1200px;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- Site nav (same markup as _includes/nav.html) ---------- */
+.nav {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 20;
+}
+.nav > .list {
+    list-style: none;
+    margin: 0;
+    padding: 0 13px;
+}
+.nav > .list > .item { display: inline-block; }
+.nav > .list > .item > .link {
+    display: inline-block;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1;
+    padding: 20px 10px;
+    color: var(--accent);
+    text-decoration: none;
+}
+.nav > .list > .item > .link:hover { text-decoration: underline; }
+
+/* ---------- Page header ---------- */
+.page-head {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 110px 32px 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+.page-head h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(44px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin: 0 0 14px;
+}
+.page-head .lede {
+    margin: 0;
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 20px;
+}
+
+.proto-badge {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 30;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+}
+.proto-badge a { color: var(--accent); }
+
+/* ---------- Section headings ---------- */
+.section-head {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+}
+.section-head h2 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 30px;
+    margin: 0;
+}
+.section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* ---------- Tags ---------- */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.tags li {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 6px 10px 5px;
+}
+
+/* ---------- Footer with the quote ---------- */
+.page-foot {
+    max-width: var(--max);
+    margin: 120px auto 0;
+    padding: 48px 32px 64px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--muted);
+}
+.page-foot blockquote {
+    margin: 0 auto 18px;
+    max-width: 620px;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--ink);
+}
+.page-foot cite {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--sans);
+    font-weight: 300;
+    font-style: normal;
+    font-size: 15px;
+    color: var(--muted);
+}
+.page-foot small { font-size: 14px; }
+
+@media (max-width: 700px) {
+    .page-head { padding: 84px 20px 28px; }
+    .section-head { padding: 0 20px; }
+    .page-foot { padding: 40px 20px 56px; }
+    .nav > .list > .item > .link { font-size: 16px; padding: 18px 7px; }
+}
