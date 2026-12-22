@@ -1,5 +1,10 @@
 /* Prototype A: expanding grid (/projects-a/) */
 
+/* Tighter header so the featured projects start higher on the first screen */
+.proto-grid .page-head { padding-top: 88px; padding-bottom: 32px; }
+.proto-grid .page-head h1 { font-size: clamp(42px, 5vw, 60px); margin-bottom: 10px; }
+.proto-grid .page-head .lede { max-width: 720px; }
+
 /* ---------- Sort toggle ---------- */
 .sort {
     display: inline-flex;
@@ -101,22 +106,35 @@
     font-size: 17px;
 }
 
-/* Featured layout: one lead card (8 cols x 2 rows), two side cards, then mediums */
-.grid.is-featured .card--large { grid-column: span 4; }
+/* Featured layout: a lead card (half width, 2 rows) beside two compact horizontal
+   cards, sized so all three titles fit on the first screen. Then the medium cards. */
+.grid.is-featured .card--large { grid-column: span 6; }
 .grid.is-featured .card--large .card-summary { display: block; }
-.grid.is-featured .card--large .card-title { font-size: 26px; }
 
-.grid.is-featured .card--lead {
-    grid-column: span 8;
-    grid-row: span 2;
+.grid.is-featured .card--lead { grid-row: span 2; }
+.grid.is-featured .card--lead .card-media { aspect-ratio: 16 / 9; }
+.grid.is-featured .card--lead .card-title { font-size: 30px; }
+.grid.is-featured .card--lead .card-summary { font-size: 18px; }
+
+.grid.is-featured .card--large:not(.card--lead) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 22px;
 }
-.grid.is-featured .card--lead .card-media {
-    flex: 1;
-    aspect-ratio: auto;
-    min-height: 320px;
+.grid.is-featured .card--large:not(.card--lead) .card-media {
+    flex: 0 0 44%;
+    aspect-ratio: 4 / 3;
 }
-.grid.is-featured .card--lead .card-title { font-size: 36px; }
-.grid.is-featured .card--lead .card-summary { font-size: 19px; max-width: 640px; }
+.grid.is-featured .card--large:not(.card--lead) .card-body { padding-top: 2px; }
+.grid.is-featured .card--large:not(.card--lead) .card-title { font-size: 23px; }
+.grid.is-featured .card--large:not(.card--lead) .card-summary {
+    font-size: 16px;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
 
 /* ---------- Earlier work ---------- */
 .earlier { margin-top: 110px; }
@@ -294,9 +312,10 @@
 @media (max-width: 1000px) {
     .grid { gap: 32px 20px; }
     .card { grid-column: span 6; }
-    .grid.is-featured .card--large { grid-column: span 6; }
     .grid.is-featured .card--lead { grid-column: span 12; grid-row: auto; }
-    .grid.is-featured .card--lead .card-media { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
+    .grid.is-featured .card--large:not(.card--lead) { flex-direction: column; gap: 0; }
+    .grid.is-featured .card--large:not(.card--lead) .card-media { flex: none; aspect-ratio: 16 / 10; }
+    .grid.is-featured .card--large:not(.card--lead) .card-body { padding-top: 16px; }
     .earlier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .panel-inner { grid-template-columns: 1fr; }
     .panel-media { min-height: 0; }
