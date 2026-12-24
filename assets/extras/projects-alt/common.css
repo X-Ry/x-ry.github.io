@@ -1,4 +1,4 @@
-/* Shared base for the prototype project pages (/projects-a/, /projects-b/).
+/* Base styles for the Projects page (/projects/).
    Uses the main site's fonts and indigo accent so these pages match the rest of the site. */
 
 @font-face {
@@ -138,20 +138,6 @@ a { color: inherit; }
     font-size: 20px;
 }
 
-.proto-badge {
-    position: fixed;
-    left: 16px;
-    bottom: 16px;
-    z-index: 30;
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--muted);
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 6px 12px;
-}
-.proto-badge a { color: var(--accent); }
 
 /* ---------- Section headings ---------- */
 .section-head {
@@ -221,6 +207,15 @@ a { color: inherit; }
     font-size: 15px;
     color: var(--muted);
 }
+.page-foot .older-link {
+    margin: 0 0 14px;
+    font-size: 15px;
+}
+.page-foot .older-link a {
+    color: var(--accent);
+    text-decoration: none;
+}
+.page-foot .older-link a:hover { text-decoration: underline; }
 .page-foot small { font-size: 14px; }
 
 @media (max-width: 700px) {

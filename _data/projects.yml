@@ -1,5 +1,5 @@
-# Shared project data for the prototype project pages (/projects-a/, /projects-b/).
-# The live /projects/ page does not read this file yet.
+# Project data for the Projects page (/projects/).
+# The original design at /projects-old/ does not read this file.
 #
 # main:    college and later projects, listed in order of importance.
 #          tier: large (featured) or medium.
@@ -15,8 +15,8 @@ main:
     date: 2024-06
     url: /residualactivationsteering/
     image: /assets/extras/projects/images/ablatingnlp.png
-    summary: Co-led research steering an open-source LLM (Qwen) to stop generating on chosen topics while keeping overall performance.
-    description: Co-led a project using the open-source LLM Qwen to disable generation on select topics while maintaining high performance. Performed rigorous experimental design and analysis, using GPT-4, the MMLU benchmark, and BLEU/ROUGE scores as quantitative evaluation metrics.
+    summary: Made an LLM unable to discuss a chosen topic, with no fine-tuning, by removing that topic's direction from its activations at inference time.
+    description: Co-led a five-person research project that extended refusal-direction ablation to arbitrary topics. On Qwen-1.5-1.8B-Chat, we computed a topic direction from the difference in residual-stream activations between topic prompts (high school macroeconomics, chemistry) and generic prompts, then projected it out at inference time with PyTorch hooks, without any fine-tuning. Ablating three layers cut topic BLEU from about 0.4 to 0.1 while answers to generic prompts stayed close to baseline. We evaluated with BLEU/ROUGE, MMLU, and GPT-4 scoring on a curated GPT-4-generated dataset.
     tags: [PyTorch, Transformers, LLMs, Python]
 
   - id: remedi

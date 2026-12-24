@@ -1,9 +1,9 @@
-/* Prototype A: expanding grid (/projects-a/) */
+/* Projects page: expanding grid (/projects/) */
 
 /* Tighter header so the featured projects start higher on the first screen */
-.proto-grid .page-head { padding-top: 88px; padding-bottom: 32px; }
-.proto-grid .page-head h1 { font-size: clamp(42px, 5vw, 60px); margin-bottom: 10px; }
-.proto-grid .page-head .lede { max-width: 720px; }
+.projects-grid .page-head { padding-top: 88px; padding-bottom: 32px; }
+.projects-grid .page-head h1 { font-size: clamp(42px, 5vw, 60px); margin-bottom: 10px; }
+.projects-grid .page-head .lede { max-width: 720px; }
 
 /* ---------- Sort toggle ---------- */
 .sort {

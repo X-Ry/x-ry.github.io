@@ -1,4 +1,4 @@
-// Prototype A: expanding grid (/projects-a/)
+// Projects page: expanding grid (/projects/)
 // - Clicking a card opens a panel that grows out of the card (FLIP animation).
 // - Previous / Next (and arrow keys) move through projects without closing the panel.
 // - Featured / Newest re-sorts the grid with a short reflow animation.
@@ -226,7 +226,7 @@
         toggle.textContent = expanded ? "Show fewer" : "Show all " + total;
     });
 
-    // ---------- Deep link: /projects-a/#cloak opens that project ----------
+    // ---------- Deep link: /projects/#cloak opens that project ----------
     var hash = decodeURIComponent(location.hash.slice(1));
     if (hash && byId[hash]) {
         var tile = cardFor(hash);
