@@ -50,6 +50,27 @@ description: Research and engineering projects by Ryan Newkirk in AI, machine le
             {% endfor %}
         </section>
 
+        <section class="personal" aria-labelledby="personal-title">
+            <div class="section-head">
+                <h2 id="personal-title">Agentic Engineering Projects</h2>
+            </div>
+            <div class="grid personal-grid" id="personal-grid">
+                {% for p in site.data.projects.personal %}
+                <a class="card card--personal{% if forloop.index <= 2 %} card--wide{% endif %}" href="{{ p.url }}" data-id="{{ p.id }}">
+                    <div class="card-media">
+                        <img src="{{ p.image }}" alt="" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <p class="kicker">{{ p.role }}{% if p.date %} <span aria-hidden="true">&middot;</span> {{ p.date | slice: 0, 4 }}{% endif %}</p>
+                        <h3 class="card-title">{{ p.title }}</h3>
+                        <p class="card-summary">{{ p.summary }}</p>
+                        <ul class="tags">{% for t in p.tags limit: 3 %}<li>{{ t }}</li>{% endfor %}</ul>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+
         <section class="earlier" aria-labelledby="earlier-title">
             <div class="section-head">
                 <h2 id="earlier-title">Earlier work</h2>

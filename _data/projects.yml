@@ -139,6 +139,98 @@ main:
     description: Built a website at WildHacks that uses OpenAI GPT-3, multithreaded API calls, and web scraping to recommend gift ideas based on a short personal description.
     tags: [GPT-3, Web Scraping, Python]
 
+# personal: smaller personal apps built with agentic engineering, plus game jam games.
+#           Sorted newest first; the first two are the wide cards. url is the live site;
+#           the kicker shows role and year (date is YYYY-MM, exact day in the comment).
+personal:
+  - id: bigmap
+    title: Big Map
+    role: Map tracker
+    date: 2026-11 # last updated Nov 22
+    url: https://bigmap.netlify.app/
+    image: /assets/extras/projects/images/personal/bigmap.jpg
+    summary: "A map of everywhere I've walked and biked this year."
+    description: "A personal map that tracks everywhere I've walked and biked this year, with routes colored by time of year and photos pinned where they were taken. Built with React and MapLibre."
+    tags: [React, MapLibre]
+
+
+  - id: changmingbaisui
+    title: Changming Baisui
+    full_title: 长命百岁
+    role: Health app
+    date: 2026-10 # Oct 15
+    url: /changmingbaisui/
+    image: /assets/extras/projects/images/personal/changmingbaisui.jpg
+    summary: "A supplement and medication checker for my grandma. Ask by photo, voice or text and get a clear answer checked against her health profile."
+    description: "A bilingual web app I built for my grandma that checks supplements, medicines, foods and sales pitches against her health profile. She can photograph a box or just ask out loud in Mandarin, and gets a one-line verdict (OK to take, be careful, or don't take it) with the reasons underneath. It also has large text, read-aloud and an optional blood pressure diary. Built with Claude Code on Netlify Functions, Netlify Blobs and Gemini."
+    tags: [Gemini, Netlify Functions, Web Audio API]
+
+
+  - id: typebeat
+    title: TypeBeat
+    role: Browser game
+    date: 2026-10 # ~Oct 14
+    url: http://typebeat.xry.workers.dev/
+    image: /assets/extras/projects/images/personal/typebeat.jpg
+    summary: "A rhythm game where you type the first letter of each word as it's sung, with your own songs and lyrics."
+    description: "A rhythm game that runs in the browser. Players upload their own songs and lyrics, then play by typing the first letter of each word in time as it's sung. Built with Svelte and hosted on Cloudflare Workers."
+    tags: [Svelte, Web Audio, Cloudflare Workers]
+
+
+  - id: ronghuiart
+    title: Ronghui Yang Calligraphy
+    role: Art gallery
+    date: 2026-05 # May 10
+    url: https://ronghuiart.netlify.app/
+    image: /assets/extras/projects/images/personal/ronghuiart.jpg
+    summary: "A live gallery of my mom's calligraphy that updates when she uploads new work."
+    description: "An online gallery for my mom's Chinese calligraphy. She uploads new pieces herself from an admin mode, and they appear in the gallery right away. Built with React and GSAP."
+    tags: [React, GSAP]
+
+  - id: handgenius
+    title: Hand Genius
+    role: Web app
+    date: 2026-04 # Apr 24
+    url: https://handgenius.netlify.app/
+    image: /assets/extras/projects/images/personal/handgenius.jpg
+    summary: "A fun personality reading from a photo of your hand, using hand landmark detection that runs on your device."
+    description: "A fun personality analysis app. Upload a photo of your hand and it measures finger proportions with MediaPipe Hands, which runs locally in the browser through WebAssembly, so the photo never leaves the device. Available in English and Chinese."
+    tags: [MediaPipe Hands, WebAssembly, JavaScript]
+
+
+  - id: jellyletters
+    title: Jelly Letters
+    full_title: Jelly Letters (GMTK Game Jam 2024)
+    role: Game jam
+    date: 2024-08 # Aug 20
+    url: https://x-ry.itch.io/jelly-letters
+    image: /assets/extras/projects/images/personal/jellyletters.jpg
+    summary: "A word puzzle game where you stretch, slice and squish jelly letters into words, and any word in the dictionary can be the answer."
+    description: "A solo entry for GMTK Game Jam 2024, made in 48 hours. Players stretch, slice and squish jelly letters to cook up words across about 22 levels. Any word in the dictionary counts as a solution, and many puzzles were designed with more than one answer in mind. Made with Unity and playable in the browser."
+    tags: [Unity, Game Jam, Word Puzzle]
+
+  - id: crossworld
+    title: Crossworld
+    full_title: Crossworld (Ludum Dare 55)
+    role: Game jam
+    date: 2024-04 # Apr 16
+    url: https://x-ry.itch.io/crossworld
+    image: /assets/extras/projects/images/personal/crossworld.jpg
+    summary: "A crossword-building game about summoning words, where each word you place scores by its letter complexity times how closely it relates to the target word."
+    description: "A solo entry for Ludum Dare 55, whose theme was summoning. Players arrange words on a crossword grid to summon a target word. Each word scores its letter complexity multiplied by its semantic similarity to the target, queried in real time from an external NLP API. Players can share high scores, boards and the highest level they reached. Made with Unity."
+    tags: [Unity, Game Jam, Word APIs]
+
+  - id: slideworld
+    title: Slideworld
+    full_title: Slideworld (Ludum Dare 54)
+    role: Game jam
+    date: 2023-10 # Oct 2
+    url: https://x-ry.itch.io/slideworld-ld54
+    image: /assets/extras/projects/images/personal/slideworld.jpg
+    summary: "A puzzle game that combines a sliding block puzzle with Sokoban, starring a telekinetic bird."
+    description: "My first game jam, and the first game I built on my own, made for Ludum Dare 54. It combines a sliding block puzzle with Sokoban: players slide blocks with the mouse while moving a telekinetic bird through a world of boxes. Made with Unity and playable in the browser."
+    tags: [Unity, Game Jam, Puzzle]
+
 earlier:
   - id: wyapp
     title: Mobile App Inventor Club

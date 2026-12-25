@@ -1,0 +1,132 @@
+---
+layout: feature-post
+title: 'Changming Baisui - A Health App for My Grandma'
+date: '2026-10-15'
+description: 'A supplement and medication checker I built for my grandma: ask by photo, voice or text and get a clear answer checked against her health profile.'
+image: /assets/extras/projects/images/personal/changmingbaisui.jpg
+stylesheet: /assets/extras/changmingbaisui/post.css
+author: x-ry
+comments: false
+hidden: false
+published: true
+---
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="seal">长命<br>百岁</div>
+      <h1>长命百岁</h1>
+      <p class="sub">A supplement and medication checker I built for my grandma</p>
+      <p>My grandmother lives in China, takes several prescription medicines, and gets offered a steady stream of supplements, health foods and "miracle" products. Every new box raises the same question for our family: is this safe for her to take with everything else?</p>
+      <p>So I built her a small web app that already knows her health profile. She, or whoever is holding the phone, can photograph a box or just ask out loud in Mandarin, and get a clear answer.</p>
+      <p class="note">Changming baisui means "may you live to a hundred", a traditional birthday wish. Screenshots come from a test build with sample questions and show none of her health data.</p>
+    </div>
+    <div class="phone"><img src="/assets/images/posts/changmingbaisui/home.jpg" alt="The app's home screen in Chinese: a card asking 'Can she take this?' with buttons to ask by photo or by voice, a text box and a Check button" width="780" height="1340"></div>
+  </div>
+</header>
+
+<nav class="section-menu"><div class="wrap">
+  <a href="#why">Why</a><a href="#features">Features</a><a href="#stack">Tech stack</a><a href="#build">How it was built</a>
+</div></nav>
+
+<main>
+<section id="why"><div class="wrap">
+  <h2>One place that already knows her, instead of re-explaining her health every time</h2>
+  <div class="prose">
+    <p>Before this, checking a new supplement meant someone in the family scrolling back through a long AI chat, pasting in her medical reports again, and hoping nothing was missed. That doesn't work for a quick question at the kitchen table, and it doesn't work at all for her on her own.</p>
+    <p>The goal was simple: a phone web page, in Chinese, with her conditions, lab results, prescriptions and a list of things she must avoid built in. Ask a question, get a verdict she can read at a glance, and see why underneath. The whole family shares one phone, so there are no accounts and no separate views, just one shared profile.</p>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>What it does</h2>
+  <p class="lede">The home screen asks one question: <span class="zh">她能吃吗？</span> "Can she take this?" Everything else supports that.</p>
+
+  <div class="feat">
+    <div class="shot"><div class="phone full"><img src="/assets/images/posts/changmingbaisui/answer.jpg" alt="An answer card with a green 'OK to take' verdict for a fish oil product, with buttons to read aloud, save as image, add to current supplements and re-record" width="780" height="860" loading="lazy"></div></div>
+    <div>
+      <h3>Ask by photo, voice or text</h3>
+      <p>Take a photo of the box or ingredient list, hold to speak in Mandarin or English, or type. Chinese herbal medicines work too.</p>
+      <p>Answers lead with one line: <b>OK to take</b>, <b>be careful</b>, or <b>don't take it</b>, followed by the product, main ingredients, reasons, dose and timing. For voice questions it shows what it heard, with a "misheard? say it again" button, so a misheard word can't produce a wrong answer.</p>
+      <p>Any answer can be read aloud, saved as an image to send to family, or added to her list of current supplements.</p>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="shot"><div class="phone full"><img src="/assets/images/posts/changmingbaisui/pitch.jpg" alt="A 'be careful' answer for a deep-sea fish oil being sold door to door, with a section that rebuts each sales claim such as 'cures high blood pressure in three months'" width="780" height="1300" loading="lazy"></div></div>
+    <div>
+      <h3>"Someone is selling me this"</h3>
+      <p>A toggle switches the check between supplements, food, and sales pitches. In pitch mode it answers the real question first, <i>should I buy it?</i>, then goes through each claim the seller made and says plainly whether it holds up.</p>
+      <p>Older people in China are a big target for health-product sales, and the family can't always be in the room. This mode was built for exactly that moment.</p>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="shot"><div class="phone full"><img src="/assets/images/posts/changmingbaisui/large-text.jpg" alt="The same answer in large-text mode: bigger verdict, bigger buttons, details folded behind a 'Why? See details' link" width="780" height="1220" loading="lazy"></div></div>
+    <div>
+      <h3>Large text and read-aloud</h3>
+      <p>A <span class="zh">大字</span> (large text) switch in the header makes everything bigger and folds the details behind a "Why?" link, so the verdict is all you see at first.</p>
+      <p>Read-aloud uses the phone's built-in voice, so it costs nothing and needs no server.</p>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="shot"><div class="phone full"><img src="/assets/images/posts/changmingbaisui/diary.jpg" alt="The blood pressure and symptom diary, filled in from a voice note: systolic 142, diastolic 88, pulse 76, with dizziness selected" width="780" height="1540" loading="lazy"></div></div>
+    <div>
+      <h3>An optional blood pressure diary</h3>
+      <p>Say the reading out loud ("high 142, low 88, pulse 76, a bit dizzy") or photograph the blood pressure monitor, and the form fills itself in for her to check and save.</p>
+      <p>The heading says it all: <i>write it down when you feel like it, no need to do it every day.</i></p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:56px">Also in the app</h3>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="box"><h3>Health profile</h3><p>Conditions, labs, prescriptions, supplements and the avoid-list. Family can add a doctor's note in plain words or as a photo, and the app suggests what to update.</p></div>
+    <div class="box"><h3>Schedule</h3><p>What to take after breakfast, in the evening and at bedtime, and what not to take together.</p></div>
+    <div class="box"><h3>Past checks</h3><p>Everything asked before, so the same box doesn't get checked twice.</p></div>
+    <div class="box"><h3>Lab trends</h3><p>Each lab value with its history and a small trend line, with out-of-range results flagged.</p></div>
+    <div class="box"><h3>Doctor visit sheet</h3><p>A one-page summary of her health and current medicines to bring to appointments.</p></div>
+    <div class="box"><h3>Emergency card</h3><p>Key warnings, medicines and family phone numbers, saved as an image to the photo album so it works with no signal.</p></div>
+  </div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <h2>A static page, a few serverless functions, and Gemini</h2>
+  <p class="lede">No servers to look after and no database to run.</p>
+
+  <div class="flow">
+    <div class="step"><b>Her phone</b><span>A plain web page, opened from a WeChat link or the browser. Never talks to Google directly.</span></div>
+    <div class="step"><b>Netlify Functions</b><span>Check the passcode and daily cap, then start a background job.</span></div>
+    <div class="step"><b>Background job</b><span>Builds the prompt from her profile, calls Gemini, applies the avoid-list, saves the answer.</span></div>
+    <div class="step"><b>Gemini API</b><span>Reads labels from photos, transcribes voice, writes the answer as structured JSON.</span></div>
+  </div>
+
+  <table>
+    <tr><td>Frontend</td><td>Static HTML, CSS and vanilla JavaScript with SVG icons. Chinese first, English toggle. Voice recorded in the browser with the Web Audio API and sent as WAV; read-aloud with the browser's speech synthesis.</td></tr>
+    <tr><td>Backend</td><td>Netlify Functions for check, profile, schedule and ingest, plus a background function for every AI call. The phone polls for the result.</td></tr>
+    <tr><td>Storage</td><td>Netlify Blobs for the profile, past checks and the diary. No database to run.</td></tr>
+    <tr><td>AI</td><td>Google Gemini over REST. The model name is an environment variable, so it can change without a code change.</td></tr>
+    <tr><td>Guardrails</td><td>An optional shared passcode, 20 questions a day, the avoid-list override, and a "not a substitute for your doctor" line on every answer.</td></tr>
+    <tr><td>Built with</td><td>Claude Code, working through GitHub pull requests.</td></tr>
+  </table>
+</div></section>
+
+<section id="build"><div class="wrap">
+  <h2>How it was built</h2>
+  <div class="prose">
+    <p>The groundwork was a long chat with Gemini where I'd already worked through her medical reports. From that I wrote a short demo plan, then built the app with Claude Code over a few days. Claude turned the old chat into a structured starting profile, checked every value against a PDF summary of the same reports, and built the app in a handful of pull requests. I handled the parts that needed me: the Gemini key, the Netlify site, and testing on a real phone.</p>
+    <p>The first version, with the check flow, profile, schedule and rule list, came together in one pull request. Getting it to work for real took a few more.</p>
+  </div>
+
+  <div class="prose">
+    <h3>Answers that take a minute</h3>
+    <p>A careful answer that reads a photo, weighs it against her whole profile and writes a verdict can take up to a minute. Rather than keep a request hanging, every AI call runs as a background job. The phone starts the job, shows a calm "checking carefully, this usually takes about a minute, please keep this page open" panel with a running timer, and checks back until the answer is ready. Setting expectations mattered as much as the plumbing.</p>
+
+    <h3>Voice that works inside WeChat</h3>
+    <p>Lots of links in China get opened inside WeChat, where the browser's speech recognition doesn't work. So the app records a short clip itself and sends the audio to Gemini, which transcribes and answers in one call. It works in Mandarin or English.</p>
+
+    <h3>A second round of features</h3>
+    <p>Once the basics worked, I added a second round of features: voice, large text, read-aloud, food and sales-pitch checks, history, the diary, the visit sheet, the emergency card and lab trends. Anything that needed daily upkeep from her was cut.</p>
+  </div>
+</div></section>
+
+</main>

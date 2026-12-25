@@ -3,15 +3,20 @@
 // - Previous / Next (and arrow keys) move through projects without closing the panel.
 // - Featured / Newest re-sorts the grid with a short reflow animation.
 // Cards are plain links, so everything still works without JavaScript.
+//
+// Performance notes: the panel animations only touch transform and opacity, so the
+// browser can run them on the compositor like the hover effects. Images are decoded
+// before an animation starts (and preloaded on hover), so decoding never blocks a frame.
 (function () {
     "use strict";
 
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var data = JSON.parse(document.getElementById("project-data").textContent);
     var byId = {};
-    data.main.concat(data.earlier).forEach(function (p) { byId[p.id] = p; });
+    data.main.concat(data.personal || [], data.earlier).forEach(function (p) { byId[p.id] = p; });
 
     var grid = document.getElementById("main-grid");
+    var personalGrid = document.getElementById("personal-grid");
     var earlierGrid = document.getElementById("earlier-grid");
     var panel = document.getElementById("panel");
     var inner = document.getElementById("panel-inner");
@@ -27,16 +32,62 @@
         count: document.getElementById("panel-count")
     };
 
+    var EASE_OUT = "cubic-bezier(0.2, 0.7, 0.2, 1)";
+    var EASE_IN_OUT = "cubic-bezier(0.4, 0, 0.2, 1)";
     var currentId = null;
     var animating = false;
 
-    // Order used by Previous / Next: the grid as currently sorted, then earlier work.
+    function noop() {}
+
+    // ---------- Image preloading ----------
+    var decoded = {};
+    // Load and decode an image once; later calls return the same promise.
+    function ready(src) {
+        if (!src) return Promise.resolve();
+        if (!decoded[src]) {
+            var im = new Image();
+            im.src = src;
+            decoded[src] = im.decode ? im.decode().catch(noop)
+                : new Promise(function (r) { im.onload = im.onerror = r; });
+        }
+        return decoded[src];
+    }
+    // Wait for a promise, but never longer than ms.
+    function within(promise, ms) {
+        return Promise.race([promise, new Promise(function (r) { setTimeout(r, ms); })]);
+    }
+    function decodePanelImage(ms) {
+        return within(els.img.decode ? els.img.decode().catch(noop) : Promise.resolve(), ms);
+    }
+
+    // Order used by Previous / Next: the grid as currently sorted, then personal projects, then earlier work.
     function sequence() {
         var ids = [];
         grid.querySelectorAll(".card").forEach(function (c) { ids.push(c.dataset.id); });
+        if (personalGrid) personalGrid.querySelectorAll(".card").forEach(function (c) { ids.push(c.dataset.id); });
         earlierGrid.querySelectorAll(".tile").forEach(function (t) { ids.push(t.dataset.id); });
         return ids;
     }
+
+    function neighbor(id, dir) {
+        var seq = sequence();
+        return seq[(seq.indexOf(id) + dir + seq.length) % seq.length];
+    }
+
+    function preloadAround(id) {
+        [neighbor(id, 1), neighbor(id, -1)].forEach(function (n) {
+            if (byId[n]) ready(byId[n].image);
+        });
+    }
+
+    // Warm the image of whatever card the pointer or focus is on, so it is decoded before the click.
+    function warm(e) {
+        var card = e.target.closest && e.target.closest(".card, .tile");
+        if (card && byId[card.dataset.id]) ready(byId[card.dataset.id].image);
+    }
+    document.addEventListener("pointerover", warm, { passive: true });
+    document.addEventListener("pointerdown", warm, { passive: true });
+    document.addEventListener("focusin", warm);
 
     function cardFor(id) {
         return document.querySelector('[data-id="' + id + '"]');
@@ -53,9 +104,9 @@
 
     function fill(id) {
         var p = byId[id];
-        var year = String(p.date).slice(0, 4);
+        var year = p.date ? String(p.date).slice(0, 4) : "";
         els.img.src = p.image;
-        els.kicker.textContent = p.role + " \u00b7 " + year;
+        els.kicker.textContent = year ? p.role + " \u00b7 " + year : p.role;
         els.title.textContent = p.title;
         els.full.textContent = p.full_title && p.full_title !== p.title ? p.full_title : "";
         els.full.hidden = !els.full.textContent;
@@ -87,23 +138,39 @@
         return "translate(" + tx + "px," + ty + "px) scale(" + sx + "," + sy + ")";
     }
 
+    // Jump any running panel animations to their end, so measurements see the real layout.
+    function settle(el) {
+        el.getAnimations().forEach(function (a) { a.finish(); });
+    }
+    function clear(el) {
+        el.getAnimations().forEach(function (a) { a.cancel(); });
+    }
+
     function open(id) {
-        if (animating) return;
+        if (animating || panel.open) return;
+        animating = true;
         var rect = mediaRect(id);
         fill(id);
-        panel.showModal();
-        inner.scrollTop = 0;
-        if (reduceMotion) return;
-        animating = true;
-        var from = rect ? flipFrom(rect) : "translateY(24px) scale(0.98)";
-        var anim = inner.animate(
-            [{ transform: from, opacity: rect ? 1 : 0, borderRadius: "10px" },
-             { transform: "none", opacity: 1, borderRadius: "14px" }],
-            { duration: 420, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
-        );
-        body.animate([{ opacity: 0 }, { opacity: 0, offset: 0.45 }, { opacity: 1 }],
-            { duration: 420, easing: "ease-out" });
-        anim.onfinish = function () { animating = false; };
+        // Decode first so the panel is measured at its final size and no frame waits on the image.
+        decodePanelImage(120).then(function () {
+            panel.showModal();
+            inner.scrollTop = 0;
+            preloadAround(id);
+            if (reduceMotion) { animating = false; return; }
+            inner.classList.add("is-animating");
+            var from = rect ? flipFrom(rect) : "translateY(24px) scale(0.98)";
+            var anim = inner.animate(
+                [{ transform: from, opacity: rect ? 1 : 0 },
+                 { transform: "none", opacity: 1 }],
+                { duration: 340, easing: EASE_OUT }
+            );
+            body.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }],
+                { duration: 340, easing: "ease-out" });
+            anim.onfinish = function () {
+                inner.classList.remove("is-animating");
+                animating = false;
+            };
+        });
     }
 
     function close() {
@@ -111,6 +178,8 @@
         var id = currentId;
         var finish = function () {
             panel.close();
+            panel.classList.remove("is-closing");
+            inner.classList.remove("is-animating");
             animating = false;
             history.replaceState(null, "", location.pathname);
             var card = cardFor(id);
@@ -118,42 +187,66 @@
         };
         if (reduceMotion) { finish(); return; }
         animating = true;
+        settle(inner);
+        clear(body);
+        clear(els.img);
         var rect = mediaRect(id);
         var to = rect ? flipFrom(rect) : "translateY(24px) scale(0.98)";
-        body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" });
+        inner.classList.add("is-animating");
+        panel.classList.add("is-closing");
+        body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, fill: "forwards" });
         var anim = inner.animate(
             [{ transform: "none", opacity: 1 }, { transform: to, opacity: rect ? 1 : 0 }],
-            { duration: 340, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }
+            { duration: 280, easing: EASE_IN_OUT, fill: "forwards" }
         );
         anim.onfinish = function () {
             finish();
-            inner.getAnimations().forEach(function (a) { a.cancel(); });
-            body.getAnimations().forEach(function (a) { a.cancel(); });
+            clear(inner);
+            clear(body);
         };
     }
 
     function step(dir) {
         if (animating) return;
-        var seq = sequence();
-        var i = seq.indexOf(currentId);
-        var next = seq[(i + dir + seq.length) % seq.length];
-        if (reduceMotion) { fill(next); return; }
+        var next = neighbor(currentId, dir);
+        if (reduceMotion) { fill(next); preloadAround(next); return; }
         animating = true;
+        settle(inner);
+        clear(body);
+        clear(els.img);
+
+        // Fade out while the next image decodes; swap once both are done.
         var out = body.animate(
             [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(" + (-12 * dir) + "px)" }],
-            { duration: 140, fill: "forwards" }
+            { duration: 110, fill: "forwards" }
         );
-        els.img.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: "forwards" });
-        out.onfinish = function () {
+        els.img.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" });
+
+        Promise.all([out.finished.catch(noop), within(ready(byId[next].image), 400)]).then(function () {
+            var before = inner.getBoundingClientRect();
             fill(next);
+            return decodePanelImage(80).then(function () { return before; });
+        }).then(function (before) {
             inner.scrollTop = 0;
-            body.getAnimations().forEach(function (a) { a.cancel(); });
-            els.img.getAnimations().forEach(function (a) { a.cancel(); });
+            var after = inner.getBoundingClientRect();
+            clear(body);
+            clear(els.img);
             body.animate([{ opacity: 0, transform: "translateX(" + (12 * dir) + "px)" }, { opacity: 1, transform: "none" }],
-                { duration: 220, easing: "ease-out" });
-            els.img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
+                { duration: 180, easing: "ease-out" });
+            els.img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180 });
+            // If the panel changed height, ease from the old box to the new one instead of snapping.
+            if (Math.abs(before.height - after.height) > 1) {
+                inner.classList.add("is-animating");
+                var resize = inner.animate(
+                    [{ transform: "translate(0," + (before.top - after.top) + "px) scale(1," + (before.height / after.height) + ")" },
+                     { transform: "none" }],
+                    { duration: 220, easing: EASE_OUT }
+                );
+                resize.onfinish = function () { inner.classList.remove("is-animating"); };
+            }
+            preloadAround(next);
             animating = false;
-        };
+        });
     }
 
     // Open the panel instead of following the link (modifier-clicks still open a new tab).
@@ -212,7 +305,7 @@
             c.animate(
                 [{ transform: "translate(" + dx + "px," + dy + "px)", opacity: 0.6 },
                  { transform: "none", opacity: 1 }],
-                { duration: 480, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
+                { duration: 480, easing: EASE_OUT }
             );
         });
     }

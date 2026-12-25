@@ -1,0 +1,133 @@
+/* Changming Baisui post (/changmingbaisui/). Ported from the standalone write-up,
+   light palette only, every rule scoped to .feature-post so nothing leaks. */
+
+@font-face {
+    font-family: "Calibre";
+    src: url("/assets/fonts/calibre/CalibreWeb-Light.woff") format("woff");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+.feature-post {
+    --bg: #f6f3ec;
+    --ink: #1d2420;
+    --mute: #5b645e;
+    --green: #2c6a4b;
+    --band: #24583e;
+    --seal: #b3261e;
+    --card: #fffdf8;
+    --line: #ddd7ca;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 "Hanken Grotesk", system-ui, sans-serif;
+    overflow-x: clip;
+    position: relative;
+}
+.feature-post *, .feature-post *::before, .feature-post *::after { box-sizing: border-box; min-width: 0; }
+.feature-post img { display: block; max-width: 100%; height: auto; }
+.feature-post a { color: var(--green); }
+.feature-post .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* Site nav (same markup as _includes/nav.html), light links on the green band */
+.feature-post .nav { position: absolute; top: 0; right: 0; z-index: 3; }
+.feature-post .nav > .list { list-style: none; margin: 0; padding: 0 13px; }
+.feature-post .nav > .list > .item { display: inline-block; }
+.feature-post .nav > .list > .item > .link {
+    display: inline-block;
+    font-family: "Calibre", "Hanken Grotesk", sans-serif;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1;
+    padding: 20px 10px;
+    color: #f3efe4;
+    text-decoration: none;
+}
+.feature-post .nav > .list > .item > .link:hover { text-decoration: underline; }
+
+/* Hero */
+.feature-post .hero { background: var(--band); color: #f3efe4; }
+.feature-post .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: 48px;
+    align-items: end;
+    padding-top: 84px;
+}
+.feature-post .hero h1 { font: 900 clamp(56px, 10vw, 112px)/1 "Noto Serif SC", serif; margin: 0 0 8px; letter-spacing: .02em; color: inherit; }
+.feature-post .hero .sub { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; font-weight: 700; margin: 0 0 20px; }
+.feature-post .hero p { max-width: 34em; color: #d7e3da; margin: 0 0 14px; }
+.feature-post .seal {
+    display: inline-grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 8px;
+    background: #b3261e;
+    color: #fff3e8;
+    font: 900 15px/1.05 "Noto Serif SC", serif;
+    text-align: center;
+    margin: 0 0 22px;
+    transform: rotate(-4deg);
+}
+.feature-post .hero .note { font-size: 14px; color: #b7cbbd; margin: 22px 0 48px; }
+.feature-post .phone {
+    border: 10px solid #101512;
+    border-bottom: 0;
+    border-radius: 34px 34px 0 0;
+    overflow: hidden;
+    background: #101512;
+    box-shadow: 0 -10px 50px rgba(0, 0, 0, .35);
+    max-width: 360px;
+    justify-self: center;
+    width: 100%;
+}
+.feature-post .phone.full { border-bottom: 10px solid #101512; border-radius: 30px; }
+
+/* Sticky section menu */
+.feature-post .section-menu { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); }
+.feature-post .section-menu .wrap { display: flex; gap: 22px; overflow-x: auto; padding-block: 12px; font-size: 15px; white-space: nowrap; }
+.feature-post .section-menu a { text-decoration: none; color: var(--mute); }
+.feature-post .section-menu a:hover { color: var(--green); }
+
+/* Sections */
+.feature-post section { padding: 64px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 48px; }
+.feature-post h2 { font: 700 clamp(30px, 4vw, 42px)/1.1 "Hanken Grotesk", sans-serif; margin: 0 0 18px; max-width: 22em; color: var(--ink); }
+.feature-post h3 { font-size: 20px; margin: 0 0 6px; }
+.feature-post .lede { max-width: 40em; color: var(--mute); margin: 0 0 32px; }
+.feature-post .prose { max-width: 40em; }
+.feature-post .feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; margin: 48px 0; }
+.feature-post .feat:nth-child(even) .shot { order: 2; }
+.feature-post .feat .shot .phone { max-width: 320px; }
+.feature-post .feat p { margin: 0 0 12px; }
+.feature-post .cap { font-size: 14px; color: var(--mute); margin-top: 10px; text-align: center; }
+.feature-post .zh { font-family: "Noto Serif SC", serif; font-weight: 600; color: var(--green); }
+.feature-post .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
+.feature-post .g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.feature-post .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.feature-post .box p { margin: 0; color: var(--mute); font-size: 16px; }
+.feature-post .rules .box h3 { color: var(--seal); }
+.feature-post .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 28px 0 36px; }
+.feature-post .step { position: relative; padding: 20px 18px 20px 0; }
+.feature-post .step b { display: block; font-size: 18px; margin-bottom: 4px; }
+.feature-post .step span { color: var(--mute); font-size: 15px; }
+.feature-post .step::before { content: ""; display: block; height: 6px; border-radius: 3px; background: var(--green); margin-bottom: 16px; }
+.feature-post .step:last-child::before { background: var(--seal); }
+.feature-post table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.feature-post td { padding: 12px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+.feature-post td:first-child { font-weight: 700; width: 9em; padding-left: 0; }
+.feature-post .mute { color: var(--mute); }
+
+@media (max-width: 760px) {
+    .feature-post .hero .wrap,
+    .feature-post .feat { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .feature-post .feat:nth-child(even) .shot { order: 0; }
+    .feature-post .flow { grid-template-columns: minmax(0, 1fr); }
+    .feature-post .step { padding-right: 0; }
+    .feature-post td:first-child { width: 7em; }
+}
+@media (max-width: 600px) {
+    .feature-post table { font-size: 14px; }
+    .feature-post .nav > .list > .item > .link { font-size: 16px; padding: 18px 7px; }
+}

@@ -137,6 +137,13 @@
 }
 
 /* ---------- Earlier work ---------- */
+/* Personal projects: two wide cards, then three */
+.personal { margin-top: 110px; }
+.personal-grid { margin-top: 24px; }
+.personal-grid .card { grid-column: span 4; }
+.personal-grid .card--wide { grid-column: span 6; }
+.personal-grid .card-summary { display: block; font-size: 16px; }
+
 .earlier { margin-top: 110px; }
 .earlier-grid {
     max-width: var(--max);
@@ -208,10 +215,12 @@
     height: 100%;
     overflow: visible;
 }
-.panel::backdrop {
-    background: rgba(20, 14, 30, 0.45);
-    backdrop-filter: blur(3px);
-}
+/* No backdrop-filter: a full-screen blur is recomposited on every frame of the panel animation. */
+.panel::backdrop { background: rgba(20, 14, 30, 0.55); }
+.panel[open]::backdrop { animation: panel-backdrop-in 0.34s ease-out; }
+.panel.is-closing::backdrop { animation: panel-backdrop-out 0.28s ease-in forwards; }
+@keyframes panel-backdrop-in { from { opacity: 0; } }
+@keyframes panel-backdrop-out { to { opacity: 0; } }
 .panel[open] {
     display: flex;
     align-items: center;
@@ -229,17 +238,22 @@
     grid-template-columns: 1.25fr 1fr;
     transform-origin: top left;
 }
+/* Promote the panel to its own layer only while it animates. */
+.panel-inner.is-animating { will-change: transform, opacity; }
 .panel-media {
     background: var(--tint);
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 420px;
+    /* A steady media height keeps the panel from changing size between projects. */
+    min-height: min(62vh, 520px);
     padding: 24px;
 }
 .panel-media img {
-    max-height: 70vh;
+    max-width: 100%;
+    max-height: calc(min(62vh, 520px) - 48px);
     width: auto;
+    height: auto;
     object-fit: contain;
     border-radius: 6px;
     box-shadow: var(--thumb-shadow);
@@ -317,10 +331,15 @@
 @media (max-width: 1000px) {
     .grid { gap: 32px 20px; }
     .card { grid-column: span 6; }
-    .grid.is-featured .card--lead { grid-column: span 12; grid-row: auto; }
+    /* Featured lead card joins the two-column layout instead of spanning the full width */
+    .grid.is-featured .card--lead { grid-column: span 6; grid-row: auto; }
+    .grid.is-featured .card--lead .card-media { aspect-ratio: 16 / 10; }
+    .grid.is-featured .card--lead .card-title { font-size: 23px; }
+    .grid.is-featured .card--lead .card-summary { font-size: 16px; }
     .grid.is-featured .card--large:not(.card--lead) { flex-direction: column; gap: 0; }
     .grid.is-featured .card--large:not(.card--lead) .card-media { flex: none; aspect-ratio: 16 / 10; }
     .grid.is-featured .card--large:not(.card--lead) .card-body { padding-top: 16px; }
+    .personal-grid .card { grid-column: span 6; }
     .earlier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .panel-inner { grid-template-columns: 1fr; }
     .panel-media { min-height: 0; }
@@ -330,7 +349,8 @@
 @media (max-width: 600px) {
     .grid { padding: 0 20px; }
     .card,
-    .grid.is-featured .card--large { grid-column: span 12; }
+    .grid.is-featured .card--large,
+    .personal-grid .card { grid-column: span 12; }
     .grid.is-featured .card--lead .card-title { font-size: 30px; }
     .earlier-grid { padding: 0 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .earlier-more { padding: 0 20px; }
@@ -341,4 +361,5 @@
 
 @media (prefers-reduced-motion: reduce) {
     .card-media, .card-media img, .tile-media img { transition: none; }
+    .panel[open]::backdrop, .panel.is-closing::backdrop { animation: none; }
 }

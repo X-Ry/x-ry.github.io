@@ -2,3 +2,15 @@
 layout: page
 title: Home
 ---
+<section class="home-intro">
+    <picture class="home-picture">
+        <source media="(max-width: 700px)" srcset="/assets/images/profiles/profile2.jpg" width="460" height="460">
+        <img class="home-photo" src="/assets/images/about/home-portrait.jpg" width="720" height="900" alt="Ryan Newkirk">
+    </picture>
+    <div class="home-text">
+        <h1 class="home-name">{{ site.name }}</h1>
+        <p class="home-tagline">{{ site.bio }}</p>
+        <p class="home-bio">Hi! I'm a Backend Software Engineer at <a href="https://deploy.com/">Deploy</a>. I graduated from <a href="https://www.northwestern.edu/">Northwestern University</a> with a Bachelor's and Master's in Computer Science and a minor in Data Science and Engineering. During Summer 2022 and Summer 2023 I worked at <a href="https://squareup.com/us/en">Square</a>.</p>
+        {% include social-links.html %}
+    </div>
+</section>
